@@ -1,0 +1,63 @@
+:root {
+    --main-color: #009345;
+    --second-color: #7B4736;
+    --main-accent: #C47F2F;
+    --second-accent: #F0E5CC;
+    --text-color: #303626;
+
+    --font-heading: "DM Sans", sans-serif;
+    --font-body: "Lato", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    font-weight: 300;
+    background-color: var(--second-accent);
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+a {
+    color: inherit;
+}
+
+.wrapper {
+    width: 90%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* NAVI */
+.navigation {
+    background-color: var(--text-color);
+    padding: 15px 0;
+}
+
+.navigation .wrapper {
+    display: flex;
+    justify-content: space-around;
+}
+
+.navigation a {
+    color: var(--second-accent);
+    font-family: var(--font-heading);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+.navigation a:hover {
+    color: var(--main-accent);
+}
