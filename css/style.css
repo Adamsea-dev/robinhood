@@ -1,63 +1,657 @@
 :root {
-    --main-color: #009345;
-    --second-color: #7B4736;
-    --main-accent: #C47F2F;
-    --second-accent: #F0E5CC;
-    --text-color: #303626;
-
-    --font-heading: "DM Sans", sans-serif;
-    --font-body: "Lato", sans-serif;
+    --cream: #f0e5cc;
+    --forest: #394a30;
+    --forest_soft: rgba(57, 74, 48, 0.7);
+    --tan: #d1b98d;
+    --brown: #8a4b3a;
+    /* approximate - copy the exact hex from Figma (Fill of the button) */
+    --green_hover: #24663a;
+    /* deep forest green used for all hover effects */
+    --content_width: 1196px;
+    --m: min(100vw, 600px);
+    /* used by the mobile layout: 1 design pixel (402px frame) = var(--m) / 402 */
 }
 
+/* ---------- Base ---------- */
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: var(--font-body);
-    font-weight: 300;
-    background-color: var(--second-accent);
-    color: var(--text-color);
-    line-height: 1.5;
+    margin: 0;
+    background: var(--cream);
+    color: #000;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 400;
+    line-height: normal;
 }
 
 img {
-    width: 100%;
     display: block;
-    object-fit: cover;
+    max-width: 100%;
 }
 
 a {
     color: inherit;
+    text-decoration: none;
 }
 
-.wrapper {
-    width: 90%;
-    max-width: 1280px;
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+.container {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* visible for screen readers and search engines only */
+.visually_hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* visible keyboard focus */
+:focus-visible {
+    outline: 3px solid var(--green_hover);
+    outline-offset: 3px;
+}
+
+.navigation :focus-visible,
+.mobile_menu :focus-visible,
+.hero :focus-visible,
+.footer :focus-visible {
+    outline-color: var(--cream);
+}
+
+.heading {
+    font-size: clamp(26px, 4.45vw, 64px);
+    font-weight: 700;
+}
+
+/* ---------- Navigation ---------- */
+/* the header lies on top of the hero picture and is see-through */
+.site_header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+}
+
+.navigation {
+    height: 85px;
+    background: rgba(57, 74, 48, 0.65);
+}
+
+.menu-container {
+    height: 100%;
+}
+
+.menu-container ul {
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    justify-items: center;
+}
+
+.menu-container a,
+.footer_block_links a,
+.mobile_menu a {
+    padding: 0.15em 0.6em;
+    border-radius: 6px;
+    font-weight: 700;
+    color: var(--cream);
+    transition: background-color 0.18s ease;
+}
+
+.menu-container a {
+    font-size: clamp(13px, 1.67vw, 24px);
+}
+
+.menu-container a:hover,
+.footer_block_links a:hover,
+.mobile_menu a:hover {
+    background-color: var(--green_hover);
+}
+
+.hamburger_menu {
+    display: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--cream);
+    cursor: pointer;
+}
+
+.mobile_menu {
+    display: none;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56%;
+    max-width: 321px;
+    aspect-ratio: 321 / 49;
+    background: var(--brown);
+    border-radius: 6px;
+    font-size: clamp(11px, 1.67vw, 24px);
+    color: #fff;
+    transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.button:hover {
+    background: var(--green_hover);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1440 / 819;
+    max-height: 819px;
+    overflow: hidden;
+}
+
+.hero_image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+}
+
+.hero_text {
+    position: absolute;
+    z-index: 2;
+    top: 32.8%;
+    right: 10.6%;
+    width: min(408px, 28.3vw);
+    text-align: center;
+}
+
+.hero_text p {
+    margin-bottom: 13%;
+    font-size: clamp(16px, 2.5vw, 36px);
+    font-style: italic;
+    font-weight: 300;
+    color: #fff;
+}
+
+.button_hero {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 408 / 83;
+    font-size: clamp(12px, 2.22vw, 32px);
+    font-style: italic;
+    font-weight: 300;
+}
+
+/* ---------- Teaser ---------- */
+.teaser {
+    padding-top: clamp(40px, 6.9vw, 100px);
+}
+
+.teaser_container,
+.about_us_container,
+.overview_container {
+    width: min(var(--content_width), calc(100% - 40px));
     margin: 0 auto;
 }
 
-/* NAVI */
-.navigation {
-    background-color: var(--text-color);
-    padding: 15px 0;
+.teaser .heading {
+    margin-bottom: clamp(20px, 4.6vw, 66px);
 }
 
-.navigation .wrapper {
+.teaser_video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.teaser_video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ---------- About Us ---------- */
+.about_us {
+    padding-top: clamp(60px, 9.5vw, 137px);
+}
+
+.about_us .heading {
+    margin-bottom: clamp(16px, 2vw, 29px);
+}
+
+.about_us_content_block {
     display: flex;
-    justify-content: space-around;
+    aspect-ratio: 1193 / 402;
+    margin-bottom: clamp(30px, 7.8vw, 112px);
 }
 
-.navigation a {
-    color: var(--second-accent);
-    font-family: var(--font-heading);
-    text-decoration: none;
-    text-transform: uppercase;
-    font-size: 13px;
+.about_us_content_block:last-child {
+    margin-bottom: 0;
 }
 
-.navigation a:hover {
-    color: var(--main-accent);
+.about_us_content_block_text {
+    flex: 574 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 2vw, 28px);
+    padding: 0 clamp(8px, 2.2vw, 23px);
+    background: var(--tan);
+    text-align: center;
+    font-size: clamp(14px, 2.22vw, 32px);
+}
+
+.about_us_content_block_copy p+p {
+    margin-top: 1.3em;
+}
+
+.about_us_content_block_image {
+    position: relative;
+    flex: 619 1 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.about_us_content_block_image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* the team photo shows its right part, like in the design */
+.about_us_content_block_image .image_right {
+    object-position: right center;
+}
+
+/* ---------- Facebook ---------- */
+.facebook {
+    margin-top: clamp(40px, 7.15vw, 103px);
+    background: var(--forest_soft);
+}
+
+.facebook_container {
+    position: relative;
+    height: clamp(90px, 17.7vw, 255px);
+    overflow: hidden;
+}
+
+.facebook_container p {
+    position: absolute;
+    left: 9.6%;
+    top: 50%;
+    width: 69%;
+    font-size: clamp(22px, 4.44vw, 64px);
+    font-weight: 300;
+    color: #fff;
+    transform: translateY(-50%) rotate(-1.99deg) skewX(7.93deg) scaleY(0.99);
+}
+
+.facebook_logo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    aspect-ratio: 1;
+    transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.facebook_logo:hover {
+    filter: brightness(1.12);
+    transform: scale(1.04);
+}
+
+.facebook_logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Overview ---------- */
+.overview {
+    padding-top: clamp(40px, 8.3vw, 120px);
+    padding-bottom: clamp(40px, 8.6vw, 124px);
+}
+
+.overview .heading {
+    margin-bottom: clamp(16px, 2.5vw, 36px);
+}
+
+.overview_text {
+    font-size: clamp(15px, 2.22vw, 32px);
+}
+
+.overview_cast {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 49.2%);
+    margin-top: clamp(30px, 10.3vw, 148px);
+}
+
+.overview_cast_text {
+    padding-top: clamp(4px, 1.2vw, 17px);
+}
+
+.overview_cast_text h3 {
+    font-size: clamp(20px, 3.33vw, 48px);
+    font-weight: 700;
+}
+
+.overview_cast_text p {
+    width: 82%;
+    margin-top: clamp(12px, 2.5vw, 36px);
+    font-size: clamp(15px, 2.22vw, 32px);
+}
+
+.overview_cast_image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 588 / 836;
+    object-fit: cover;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    background: var(--forest_soft);
+    color: #fff;
+}
+
+.footer_block {
+    padding: 22px 0 19px;
+    text-align: center;
+}
+
+.footer_block_hat {
+    width: 124px;
+    height: 136px;
+    margin: 0 auto 7px;
+    object-fit: cover;
+}
+
+.footer_block_links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.footer_block_links a {
+    font-size: clamp(13px, 1.67vw, 24px);
+}
+
+.footer_block_line {
+    max-width: 1240px;
+    margin: 20px auto 16px;
+    border-top: 3px solid var(--cream);
+}
+
+.footer_block_text {
+    font-size: clamp(13px, 1.67vw, 24px);
+}
+
+.footer_block_social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 38px;
+    margin-top: 16px;
+}
+
+.footer_block_social a {
+    display: block;
+    color: #fff;
+    transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.footer_block_social a:hover {
+    color: var(--tan);
+    transform: scale(1.12);
+}
+
+/* ---------- Mobile layout (iPhone frame, 402px wide) ---------- */
+@media (max-width: 800px) {
+
+    .heading {
+        font-size: calc(var(--m) * 0.04);
+    }
+
+    /* menu sits on top of the hero picture (no bar on mobile) */
+    .navigation {
+        position: relative;
+        height: 0;
+        background: none;
+    }
+
+    .menu-container {
+        display: none;
+    }
+
+    .hamburger_menu {
+        display: block;
+        position: absolute;
+        top: calc(var(--m) * 0.022);
+        right: calc(var(--m) * 0.02);
+        width: max(32px, calc(var(--m) * 0.065));
+        height: max(32px, calc(var(--m) * 0.065));
+    }
+
+    .mobile_menu.open {
+        display: block;
+        position: absolute;
+        top: calc(var(--m) * 0.11);
+        right: 0;
+        width: calc(var(--m) * 0.221);
+        background: var(--forest);
+        text-align: center;
+    }
+
+    .mobile_menu ul {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--m) * 0.03);
+        padding: calc(var(--m) * 0.047) 0 calc(var(--m) * 0.05);
+    }
+
+    .mobile_menu a {
+        display: inline-block;
+        font-size: calc(var(--m) * 0.0323);
+    }
+
+    /* hero */
+    .hero {
+        aspect-ratio: 402 / 226;
+        max-height: none;
+    }
+
+    .hero_text {
+        top: 36.7%;
+        right: 13.2%;
+        width: 26.4%;
+    }
+
+    .hero_text p {
+        margin-bottom: calc(var(--m) * 0.02);
+        font-size: calc(var(--m) * 0.03);
+    }
+
+    .button_hero {
+        aspect-ratio: 106 / 21;
+        font-size: calc(var(--m) * 0.02);
+    }
+
+    /* content width */
+    .teaser_container,
+    .about_us_container,
+    .overview_container {
+        width: calc(var(--m) * 0.836);
+    }
+
+    .teaser {
+        padding-top: calc(var(--m) * 0.15);
+    }
+
+    .teaser .heading {
+        margin-bottom: calc(var(--m) * 0.055);
+    }
+
+    .about_us {
+        padding-top: calc(var(--m) * 0.167);
+    }
+
+    .about_us .heading {
+        margin-bottom: calc(var(--m) * 0.055);
+    }
+
+    /* cards: photo on top, text box below */
+    .about_us_content_block,
+    .about_us_content_block_reverse {
+        flex-direction: column;
+        aspect-ratio: auto;
+        margin-bottom: calc(var(--m) * 0.196);
+    }
+
+    .about_us_content_block_image {
+        flex: none;
+        order: 0;
+        aspect-ratio: 336 / 186;
+    }
+
+    .about_us_content_block_text {
+        flex: none;
+        order: 1;
+        aspect-ratio: 336 / 186;
+        padding: calc(var(--m) * 0.03) calc(var(--m) * 0.04);
+        gap: calc(var(--m) * 0.025);
+        border-radius: calc(var(--m) * 0.0075);
+        font-size: calc(var(--m) * 0.04);
+    }
+
+    .about_us_content_block_text .button {
+        width: 53%;
+        font-size: calc(var(--m) * 0.025);
+    }
+
+    /* facebook banner */
+    .facebook {
+        margin-top: calc(var(--m) * 0.164);
+    }
+
+    .facebook_container {
+        height: calc(var(--m) * 0.194);
+    }
+
+    .facebook_container p {
+        left: 3.2%;
+        width: 75.6%;
+        font-size: calc(var(--m) * 0.05);
+    }
+
+    /* overview */
+    .overview {
+        padding-top: calc(var(--m) * 0.11);
+        padding-bottom: calc(var(--m) * 0.077);
+    }
+
+    .overview .heading {
+        margin-bottom: calc(var(--m) * 0.05);
+    }
+
+    .overview_text {
+        font-size: calc(var(--m) * 0.03);
+    }
+
+    .overview_cast {
+        grid-template-columns: 1fr;
+        margin-top: calc(var(--m) * 0.085);
+    }
+
+    .overview_cast_text {
+        padding-top: 0;
+    }
+
+    .overview_cast_text h3 {
+        font-size: calc(var(--m) * 0.04);
+    }
+
+    .overview_cast_text p {
+        width: 100%;
+        margin-top: calc(var(--m) * 0.04);
+        font-size: calc(var(--m) * 0.03);
+    }
+
+    .overview_cast_image {
+        width: 87.5%;
+        margin: calc(var(--m) * 0.067) auto 0;
+    }
+
+    /* footer */
+    .footer_block {
+        padding: calc(var(--m) * 0.015) 0 calc(var(--m) * 0.012);
+    }
+
+    .footer_block_hat {
+        width: calc(var(--m) * 0.085);
+        height: calc(var(--m) * 0.092);
+        margin-bottom: calc(var(--m) * 0.03);
+    }
+
+    .footer_block_links {
+        width: calc(var(--m) * 0.836);
+    }
+
+    .footer_block_links a {
+        font-size: calc(var(--m) * 0.025);
+    }
+
+    .footer_block_line {
+        width: calc(var(--m) * 0.836);
+        margin: calc(var(--m) * 0.037) auto calc(var(--m) * 0.005);
+        border-top-width: 2px;
+    }
+
+    .footer_block_text {
+        font-size: calc(var(--m) * 0.0175);
+    }
+
+    .footer_block_social {
+        gap: calc(var(--m) * 0.04);
+        margin-top: calc(var(--m) * 0.012);
+    }
+
+    .footer_block_social svg {
+        width: calc(var(--m) * 0.05);
+        height: calc(var(--m) * 0.05);
+    }
 }
